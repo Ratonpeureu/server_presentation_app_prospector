@@ -146,6 +146,12 @@ async function oauth(req, res, url) {
 
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
+
+  // Ajout d'une route pour la racine
+  if (url.pathname === "/" && req.method === "GET") {
+    return send(res, 200, "text/plain", "Service de licences AppSumo actif.");
+  }
+
   if (url.pathname === "/webhook" && req.method === "POST") return webhook(req, res);
   if (url.pathname === "/oauth/callback" && req.method === "GET") return oauth(req, res, url);
   send(res, 404, "text/plain", "not found");
