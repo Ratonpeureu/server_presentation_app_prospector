@@ -5,8 +5,8 @@ const path = require("path");
 const crypto = require("crypto");
 
 // ── À REMPLIR ──
-const REDIRECT_URI = "https://present-agent-prospector.onrender.com/webhook"; // identique à l'URL enregistrée chez AppSumo
-const SITE_URL = "https://present-agent-prospector.onrender.com/oauth/callback";                                // lien affiché après activation
+const REDIRECT_URI = "https://server-presentation-app-prospector.onrender.com/oauth/callback"; // identique à l'URL enregistrée chez AppSumo
+const SITE_URL = "https://server-presentation-app-prospector.onrender.com/oauth/callback";                                // lien affiché après activation
 
 // ── Clés (réglages du serveur Render, jamais dans le code) ──
 const PRIVATE_KEY = process.env.APPSUMO_PRIVATE_KEY || "";
@@ -100,6 +100,10 @@ async function webhook(req, res) {
 
     let p;
     try { p = JSON.parse(raw.toString("utf8")); } catch { return json(res, 400, { success: false }); }
+    if (p.test === true) {
+      console.log("webhook test", p.event);
+      return json(res, 200, { success: true, event: p.event });
+    }
     if (!p || typeof p.license_key !== "string" || !KEY_RE.test(p.license_key) || !Number.isInteger(p.created_at))
       return json(res, 400, { success: false });
     if (!(p.event in RANK)) return json(res, 200, { success: true, event: String(p.event) });
