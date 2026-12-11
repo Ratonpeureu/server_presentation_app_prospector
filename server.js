@@ -5,8 +5,8 @@ const path = require("path");
 const crypto = require("crypto");
 
 // ── À REMPLIR ──
-const REDIRECT_URI = "https://present-agent-prospector.onrender.com/"; // identique à l'URL enregistrée chez AppSumo
-const SITE_URL = "https://present-agent-prospector.onrender.com/";                                // lien affiché après activation
+const REDIRECT_URI = "https://present-agent-prospector.onrender.com//webhook"; // identique à l'URL enregistrée chez AppSumo
+const SITE_URL = "https://present-agent-prospector.onrender.com/oauth/callback";                                // lien affiché après activation
 
 // ── Clés (réglages du serveur Render, jamais dans le code) ──
 const PRIVATE_KEY = process.env.APPSUMO_PRIVATE_KEY || "";
